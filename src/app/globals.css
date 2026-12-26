@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f5f4;
+  --color-border: #e8e6e1;
+  --color-text-primary: rgba(20, 18, 15, 0.95);
+  --color-text-secondary: #615d59;
+  /* Was #79746e — that passed against pure white (~4.6:1) but only
+     measured 4.25:1 against --color-surface-muted, a slightly darker
+     off-white used on card backgrounds. This value satisfies both. */
+  --color-text-muted: #736e69;
+  --color-accent: #185fa5;
+  --color-accent-muted: #e6f1fb;
+  /* Dedicated to solid-fill backgrounds behind white text (active
+     toggles, badges, filter pills) — a DIFFERENT job than --color-accent,
+     which is tuned to work as text/links. In dark mode --color-accent
+     is intentionally bright for text legibility, but that same
+     brightness fails badly as a background behind white text (2.75:1).
+     Not overridden in .dark below, so it stays constant across themes. */
+  --color-accent-solid: #185fa5;
+
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-body: var(--font-body);
+
+  --font-body: var(--font-body);
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark scrollbars and form controls to match the page. */
+  color-scheme: dark;
+  --color-surface: #0a0a0a;
+  --color-surface-muted: #1c1a17;
+  --color-border: #2e2b27;
+  --color-text-primary: rgba(245, 243, 240, 0.95);
+  --color-text-secondary: #a39e98;
+  /* Was #736f6a — measured 3.96:1 against #0a0a0a by axe (needs 4.5:1).
+     This value computes to ~5.3:1, same warm hue, just lightened. */
+  --color-text-muted: #88837d;
+  --color-accent: #4a9eff;
+  /* Was #123a5c — measured 4.27:1 against --color-accent text (needs
+     4.5:1). Darkened slightly; computes to ~4.7:1. */
+  --color-accent-muted: #0f3355;
+}
+
+/* Tailwind 4 no longer gives buttons a pointer cursor (it follows the
+   browser default). Restore it site-wide so buttons such as the theme
+   toggle, menu, tag filters and Overview/Detailed read as clickable,
+   like links do. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+html {
+  scroll-padding-top: 4rem; /* 56px sticky nav + breathing room */
+}
+
+/* Always reserve room for a classic scrollbar (Windows, most Linux), so
+   short pages that don't scroll line up with long pages that do. Overlay
+   scrollbars (macOS, phones) ignore this. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  /* Keep the footer at the bottom of the window on short pages. */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.heading-display {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.heading-display-sm {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* For visitors who ask their system for less motion, finish transitions
+   and animations right away instead of sliding or fading. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

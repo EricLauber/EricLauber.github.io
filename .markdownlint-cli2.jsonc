@@ -1,0 +1,11 @@
+{
+  // Markdown lint rules for the repo's documentation.
+  "config": {
+    "default": true,
+    // Lines aren't hard-wrapped: each paragraph is one line and readers rely
+    // on word wrap, so a line-length limit doesn't apply.
+    "MD013": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", "out/**", ".next/**", "coverage/**", "playwright-report/**", "test-results/**"]
+}

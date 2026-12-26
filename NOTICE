@@ -1,0 +1,11 @@
+NOTICE
+
+The MIT License in LICENSE covers this repository's source code only. It does not grant any rights to the following, which are not licensed for reuse:
+
+- Eric Lauber's name, likeness, and photos.
+- The site's written content, including the Home, About, and Experience pages and the blog posts in src/content/posts/. Copyright (c) Eric Lauber, all rights reserved, unless a post states otherwise.
+- Republished articles, which remain subject to the rights of their original publishers.
+- The EL mark (public/images/el-mark.svg) and the site icons made from it.
+- Company, school, and organization logos in public/images/logos/, which are trademarks of their respective owners. They appear only to identify past employers, clients, and credentials.
+
+If you fork this repository, replace all of the above with your own content before publishing.
