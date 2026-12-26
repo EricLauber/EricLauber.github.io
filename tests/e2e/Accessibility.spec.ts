@@ -7,6 +7,7 @@ const routes = [
   { path: '/experience', name: 'Experience' },
   { path: '/writing', name: 'Writing index' },
   { path: '/writing/tackling-valve-misalignment-problems', name: 'Writing post' },
+  { path: '/writing/ergonomic-workspace-2027', name: 'Desk post' },
   { path: '/no-such-page', name: '404 page' },
   { path: '/privacy', name: 'Privacy' },
 ]

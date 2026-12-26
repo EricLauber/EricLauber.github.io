@@ -17,7 +17,7 @@ export function personJsonLd() {
   return { '@context': 'https://schema.org', ...person }
 }
 
-export function postJsonLd(post: PostMeta) {
+export function postJsonLd(post: PostMeta, imageUrl?: string) {
   const url = `${site}/writing/${post.slug}`
   return {
     '@context': 'https://schema.org',
@@ -27,7 +27,7 @@ export function postJsonLd(post: PostMeta) {
     datePublished: post.date,
     url,
     mainEntityOfPage: url,
-    image: `${site}/images/eric.png`,
+    image: imageUrl ? `${site}${imageUrl}` : `${site}/images/eric.png`,
     author: person,
     ...(post.originallyPublishedIn
       ? {

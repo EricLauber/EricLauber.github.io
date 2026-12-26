@@ -23,6 +23,11 @@ export interface PostMeta {
   // Names the publication a post first appeared in, for the byline. The
   // post still counts as mine, with my mark and name on its card.
   originallyPublishedIn?: string
+  // A post's own link-preview image, a path under public/ such as
+  // "/images/posts/<slug>/preview.jpg". PNG or JPEG; 1200 x 630 for the
+  // large card. Posts without one use the profile photo.
+  image?: string
+  imageAlt?: string
 }
 
 export interface Post extends PostMeta {
@@ -49,6 +54,14 @@ function parseFrontMatter(data: Record<string, unknown>, slug: string): PostMeta
   if (typeof data.title !== 'string' || data.title.trim() === '') {
     throw new Error(`Post "${slug}" needs a title in its front matter.`)
   }
+  if (
+    data.image !== undefined &&
+    (typeof data.image !== 'string' || !/^\/images\/.+\.(png|jpe?g)$/i.test(data.image))
+  ) {
+    throw new Error(
+      `Post "${slug}" needs its image to be a .png or .jpg path under /images/, got ${JSON.stringify(data.image)}.`
+    )
+  }
   return {
     slug,
     title: data.title,
@@ -59,6 +72,8 @@ function parseFrontMatter(data: Record<string, unknown>, slug: string): PostMeta
     attribution: data.attribution as PostMeta['attribution'],
     originallyPublishedIn:
       typeof data.originallyPublishedIn === 'string' ? data.originallyPublishedIn : undefined,
+    image: data.image as string | undefined,
+    imageAlt: typeof data.imageAlt === 'string' ? data.imageAlt : undefined,
   }
 }
 
