@@ -210,3 +210,23 @@ describe('front matter checks', () => {
     expect(getPostBySlug('valve')?.originallyPublishedIn).toBe('Pipeline & Gas Journal')
   })
 })
+
+describe('preview image front matter', () => {
+  beforeEach(() => {
+    vi.resetAllMocks()
+  })
+
+  it('reads an image path and alt text', () => {
+    mockPostFiles({
+      'desk.mdx': '---\ntitle: "Desk"\ndate: "2027-01-02"\nimage: "/images/posts/desk/preview.jpg"\nimageAlt: "My desk"\n---\nBody',
+    })
+    expect(getPostBySlug('desk')).toMatchObject({ image: '/images/posts/desk/preview.jpg', imageAlt: 'My desk' })
+  })
+
+  it('rejects formats link previews may not show', () => {
+    mockPostFiles({
+      'desk.mdx': '---\ntitle: "Desk"\ndate: "2027-01-02"\nimage: "/images/posts/desk/preview.avif"\n---\nBody',
+    })
+    expect(() => getAllPosts()).toThrow('.png or .jpg')
+  })
+})

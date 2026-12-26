@@ -77,6 +77,7 @@ Follow these when adding or changing pages, so the site keeps one look.
 - Posts live in `src/content/posts/<slug>.mdx`, with images in `public/images/posts/<slug>/`.
 - Front matter needs `title` and `date` (quoted, `"YYYY-MM-DD"`). The build fails with a clear message if either is missing. Add `tags` and an `excerpt`; the excerpt is the post card text and the search and social description.
 - `originallyPublishedIn: "Publication name"` marks a republished article: the byline reads "Originally published in…", and its structured data names the original publisher.
+- `image: "/images/posts/<slug>/preview.jpg"` gives a post its own link-preview image (optional `imageAlt`; the title is the default). Use PNG or JPEG, since LinkedIn and Facebook don't reliably show AVIF, WebP, or SVG. A wide image, about 1200 × 630, gets the large card; anything near square gets the small card. The build reads the real size from the file and fails if the file is missing. Posts without an image use the profile photo.
 - **Copyright:** posts are plain copyright, all rights reserved, as `NOTICE` says. Don't add a Creative Commons license or a license line to posts.
 - **Disclaimer:** original posts end with a divider and this line: `*The opinions here are my own and don't represent my employer's views.*` Republished articles don't get it.
 

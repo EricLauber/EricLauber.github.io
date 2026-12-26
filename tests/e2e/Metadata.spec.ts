@@ -58,6 +58,23 @@ test.describe('Page metadata', () => {
     expect(data.url).toBe(`https://www.ericlauber.com${href}`)
   })
 
+  test("every post's preview image loads and declares its size", async ({ page, request }) => {
+    await page.goto('/writing')
+    const hrefs = await page.locator('main a[href^="/writing/"]').evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href'))
+    )
+    expect(hrefs.length).toBeGreaterThan(0)
+    for (const href of hrefs) {
+      await page.goto(href!)
+      const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+      await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', /^\d+$/)
+      await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', /^\d+$/)
+      const response = await request.get(new URL(image!).pathname)
+      expect(response.status(), `${href} preview image`).toBe(200)
+      expect(response.headers()['content-type']).toMatch(/^image\/(png|jpeg)$/)
+    }
+  })
+
   test('a post uses its own title and excerpt', async ({ page }) => {
     await page.goto('/writing')
     const firstPost = page.locator('main a[href^="/writing/"]').first()

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { getAllSlugs, getPostBySlug } from '@/lib/posts'
 import { pageMetadata } from '@/lib/metadata'
+import { postPreviewImage } from '@/lib/postImage'
 import { formatPostDate } from '@/lib/dates'
 import { postJsonLd } from '@/lib/structuredData'
 import { JsonLd } from '@/components/JsonLd'
@@ -63,6 +64,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     description: post.excerpt,
     path: `/writing/${slug}`,
     type: 'article',
+    image: postPreviewImage(post) ?? undefined,
   })
 }
 
@@ -77,7 +79,7 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <main className="max-w-3xl mx-auto px-4 py-12">
       <article>
-        <JsonLd data={postJsonLd(post)} />
+        <JsonLd data={postJsonLd(post, postPreviewImage(post)?.url)} />
         <h1 className="heading-display text-3xl font-[family-name:var(--font-heading)] mb-2">
           {post.title}
         </h1>
